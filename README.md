@@ -1,12 +1,9 @@
-# Sleep-Exercise-Analysis-Portfolio
-<!doctype html>
-<style>
+# Sleep & Exercise Analysis
 
-    body {
-      margin: 0;
-      background: #f5f8fc;
-      color: #142844;
-      font: 1.05rem/1.65 system-ui, sans-serif;
-      </style>
+A Power BI analysis of how workout timing relates to sleep score, bedtime, and sleep duration.
 
-<p>I used my Garmin data to explore how workout timing and volleyball related to my sleep.</p>
+**[View the full portfolio →](https://hazinamadison.github.io/Sleep-Exercise-Analysis-Portfolio/)**
+
+## Dashboard preview
+
+![Power BI dashboard comparing sleep score, bedtime, and sleep duration on volleyball and non-volleyball nights](volleyball.png)
