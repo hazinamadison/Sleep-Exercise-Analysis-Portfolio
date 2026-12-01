@@ -1,121 +1,263 @@
 <!doctype html>
-<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sleep &amp; Exercise Analysis | Hazina Wanjagi</title>
+
   <style>
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
       background: #f5f8fc;
       color: #142844;
-      font: 1.05rem/1.6 system-ui, sans-serif;
+      font: 1.05rem/1.65 system-ui, sans-serif;
     }
 
     main {
-      max-width: 46rem;
+      max-width: 50rem;
       margin: 3rem auto;
       padding: 0 1.25rem;
     }
 
-    h1, h2 { font-family: Georgia, serif; }
-    h1 { font-size: clamp(2.2rem, 6vw, 3.5rem); line-height: 1.1; }
-    section { margin-top: 2rem; border-top: 1px solid #cddbea; }
+    h1, h2, h3 {
+      font-family: Georgia, serif;
+      line-height: 1.2;
+    }
+
+    h1 {
+      margin: 0.4em 0;
+      font-size: clamp(2.3rem, 6vw, 3.5rem);
+    }
+
+    h2 { font-size: clamp(1.5rem, 4vw, 1.9rem); }
+    h3 { margin-top: 1.75rem; font-size: 1.25rem; }
+    p { margin: 0.8rem 0; }
+
+    section {
+      margin-top: 2rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid #cddbea;
+    }
+
+    ul { padding-left: 1.4rem; }
+    li + li { margin-top: 0.4rem; }
+
+    .byline {
+      font-size: 0.95rem;
+      color: #465a72;
+    }
+
+    a { color: #214c72; }
+
+    .chart {
+      display: block;
+      margin-top: 1.25rem;
+    }
+
+    .chart img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    a:focus-visible {
+      outline: 3px solid #147183;
+      outline-offset: 4px;
+    }
   </style>
 </head>
+
 <body>
   <main>
     <header>
-      <p>Hazina Wanjagi · Garmin &amp; Power BI · July–November 2026</p>
+      <p class="byline">
+        Hazina Wanjagi | MBA Candidate, Business Analytics |
+        <a href="https://www.linkedin.com/in/hazina-wanjagi/">LinkedIn</a>
+      </p>
+
       <h1>Sleep &amp; Exercise Analysis</h1>
-      <p>I wanted to know whether the time of day I work out affects my sleep. I used 109 nights of my own Garmin data (July to November 2026) and built a Power BI report to test it.
-Key takeaways
-- Workout timing made little difference to my sleep score.
-- Volleyball nights were the exception: lower scores at similar sleep duration.
-- Bedtime was the strongest pattern: later bedtimes went with lower scores.
-</p>
+
+      <p>
+        I wanted to know whether I slept differently depending on when I
+        finished working out. I matched 109 nights of my Garmin sleep data
+        with the previous day’s activity and built a Power BI report to
+        explore patterns in sleep score, sleep duration, and bedtime from
+        July through November 2026.
+      </p>
+
+      <h2>Key takeaways</h2>
+      <ul>
+        <li>Average sleep scores were within about three points across workout timing groups.</li>
+        <li>On volleyball nights, my sleep score averaged about eight points lower, even though I slept slightly longer.</li>
+        <li>Later bedtimes tended to coincide with lower sleep scores. The time between my last workout and bedtime showed no clear pattern.</li>
+      </ul>
     </header>
 
     <section>
       <h2>Sleep scores were lower on volleyball nights</h2>
-      <p>My Garmin sleep score averaged 60.5 on volleyball nights and 68.7 on other nights. I went to bed about 21 minutes later on average (1:10 AM vs. 12:49 AM), while sleep duration was similar (6.9 vs. 6.7 hours). This is based on 11 volleyball nights, so I treat it as a lead for further testing, not a conclusion.
-.</p>
-        <a href="volleyball.png">
-  <img src="volleyball.png"
-       alt="Power BI charts comparing sleep score, bedtime, and sleep duration on volleyball and non-volleyball nights"
-       style="display: block; width: 100%; height: auto; border-radius: 8px;">
-</a>
+      <p>
+        My Garmin sleep score averaged 60.5 out of 100 on volleyball nights
+        and 68.7 on other nights. I went to bed about 21 minutes later after
+        volleyball (1:10 a.m. vs. 12:49 a.m.), while sleep duration was
+        similar (6.9 vs. 6.7 hours). With 11 volleyball nights, this is a
+        pattern I’d like to test over a longer period.
+      </p>
+
+      <a class="chart" href="volleyball.png">
+        <img src="volleyball.png"
+             alt="Sleep score, bedtime, and sleep duration on volleyball and non-volleyball nights">
+      </a>
     </section>
 
     <section>
-      <section>
-  <h2>Sleep scores were similar across workout times</h2>
-  <p>Average sleep scores were within about three points across workout timing groups: 66.3 (day), 68.6 (no workout), 68.9 (late), and 69.4 (early evening). Average sleep ranged from 6.6 to 7.0 hours. Groups are based on when my last workout ended: Day (by 5 PM, 43 nights), Early evening (5 to 8 PM, 18 nights), Late (after 8 PM, 21 nights), and No workout (27 nights). Sleep duration drives the pattern in the scatter plot, and the trend lines for each group sit close together.
-</p>
-  <a href="report-1.png">
-    <img src="report-1.png" alt="Sleep score and duration by workout timing"
-         style="display:block; width:100%; height:auto; border-radius:8px;">
-  </a>
-</section>
+      <h2>Sleep scores were similar across workout times</h2>
+      <p>
+        Average sleep scores were within about three points across all four
+        workout timing groups. I grouped nights by when my last workout of
+        the day ended and included a separate group for days without a workout.
+      </p>
 
-<section>
-  <h2>Workout Timing and Bedtime</h2>
-  <p>My average bedtime was about 12:43 AM after late workouts and 12:38 AM on no-workout nights. Nights with a daytime workout had the latest average bedtime, about 1:07 AM. The scatter plot shows no clear pattern between hours from workout to bedtime and sleep score. The point near 20 hours is a night with a 6:30 AM bedtime.
-</p><!-- Add your description here. -->
-  <a href="report-3.png">
-    <img src="report-3.png" alt="Average bedtime by workout timing and sleep score by hours from workout to bedtime"
-         style="display:block; width:100%; height:auto; border-radius:8px;">
-  </a>
-</section>
+      <ul>
+        <li><strong>Day (43 nights).</strong> My last workout ended by 5 p.m.</li>
+        <li><strong>Early evening (18 nights).</strong> My last workout ended after 5 p.m. and by 8 p.m.</li>
+        <li><strong>Late (21 nights).</strong> My last workout ended after 8 p.m.</li>
+        <li><strong>No workout (27 nights).</strong> I had no logged workout that day.</li>
+      </ul>
 
-<section>
-  <h2>Daily Intensity Minutes and Sleep Score</h2>
-  <p>Garmin's daily intensity minutes showed no visible relationship with my sleep score, and the trend line is essentially flat. These are daily totals that include walking and other movement, so they can't isolate evening workouts.
-</p><!-- Add your description here. -->
-  <a href="report-4.png">
-    <img src="report-4.png" alt="Scatterplot of daily intensity minutes and Garmin sleep score"
-         style="display:block; width:100%; height:auto; border-radius:8px;">
-  </a>
-</section>
+      <p>
+        Average sleep scores ranged from 66.3 after daytime workouts to
+        69.4 after early-evening workouts. Average sleep duration ranged
+        from 6.6 to 7.0 hours. Longer sleep generally went with higher
+        scores across all four groups, and the trend lines sat close together.
+      </p>
 
-<section>
-  <h2>Bedtime and Sleep Score</h2>
-  <p>Bedtime was the strongest pattern in my data. The chart shows bedtime in minutes after 6 PM, so 360 is midnight and 480 is 2 AM. Two very late nights pull the trend line down somewhat, but the pattern holds without them. My wake time barely changed, so later bedtimes also meant less sleep. This is an association, not proof that bedtime caused lower scores.
-</p><!-- Add your description here. -->
-  <a href="report-5.png">
-    <img src="report-5.png" alt="Scatterplot of bedtime and Garmin sleep score"
-         style="display:block; width:100%; height:auto; border-radius:8px;">
-  </a>
-</section>
+      <a class="chart" href="report-1.png">
+        <img src="report-1.png"
+             alt="Sleep score and sleep duration across the four workout timing groups">
+      </a>
+    </section>
 
-<section>
-  <h2>Monthly Sleep Trends</h2>
-  <p>Average sleep score fell from 76.3 in July to 62.8 in October and 64.2 in November, and average sleep fell from 7.7 to 6.3 hours. July has only 6 nights. Travel and a heavier workload in the fall may be behind this, but I didn't track them in this version.
-</p>
-  <a href="report-6.png">
-    <img src="report-6.png" alt="Monthly and overall averages for sleep score and sleep duration"
-         style="display:block; width:100%; height:auto; border-radius:8px;">
-  </a>
-</section>
+    <section>
+      <h2>Workout timing and bedtime</h2>
+      <p>
+        My average bedtime was about 12:43 a.m. after late workouts and
+        12:38 a.m. on no-workout nights. The latest average bedtime,
+        1:07 a.m., followed daytime workouts.
+      </p>
+      <p>
+        The scatterplot shows no clear pattern between the hours from my
+        last workout to bedtime and my sleep score. The point near 20 hours
+        was a travel night when I went to bed at 6:30 a.m.
+      </p>
+
+      <a class="chart" href="report-3.png">
+        <img src="report-3.png"
+             alt="Average bedtime by workout timing and sleep score by hours between workout and bedtime">
+      </a>
+    </section>
+
+    <section>
+      <h2>Daily intensity minutes and sleep score</h2>
+      <p>
+        I saw no clear relationship between daily intensity minutes and that
+        night’s sleep score. The trend line was nearly flat. Each day’s total
+        could include walking, running, lifting, and other movement, so I
+        couldn’t attribute those minutes to a particular workout.
+      </p>
+
+      <a class="chart" href="report-4.png">
+        <img src="report-4.png"
+             alt="Scatterplot of daily intensity minutes and Garmin sleep score with a nearly flat trend line">
+      </a>
+    </section>
+
+    <section>
+      <h2>Bedtime and sleep score</h2>
+      <p>
+        My sleep scores tended to be lower on nights when I went to bed
+        later. Two unusually late nights stand out in the scatterplot.
+        I plotted bedtime as minutes after 6 p.m. to keep times on either
+        side of midnight together on the axis. On that scale, 360 is
+        midnight and 480 is 2 a.m.
+      </p>
+
+      <a class="chart" href="report-5.png">
+        <img src="report-5.png"
+             alt="Scatterplot showing that later bedtimes generally coincided with lower sleep scores">
+      </a>
+    </section>
+
+    <section>
+      <h2>Monthly sleep trends</h2>
+      <p>
+        My average sleep score declined from 76.3 in July to 62.8 in
+        October, then rose to 64.2 in November. Average sleep duration
+        fell from 7.7 hours in July to 6.3 hours in November. July’s
+        averages are based on six recorded nights.
+      </p>
+
+      <a class="chart" href="report-6.png">
+        <img src="report-6.png"
+             alt="Monthly and overall averages for sleep score and sleep duration from July through November 2026">
+      </a>
     </section>
 
     <section>
       <h2>How I analyzed the data</h2>
-      <p>I matched each night's Garmin sleep record to the previous day's workouts and compared group averages in Power BI. I calculated workout end times from start time and duration. Groups were defined before I looked at results. I fixed inconsistent time labels and times stored as text, and I kept outlier nights rather than deleting them. When I first reshaped the data, I duplicated some nights and dropped the rest days. I caught it because my sleep-hours axis ran to 25 hours, and I rebuilt the table with one row per night.
-Limitations
-- This is one person's data (109 nights), so it describes me, not people in general.
-- The findings are associations, not causes. I did not track travel, caffeine, stress, or workload.
-- Workout end times are calculated, and some durations (volleyball) look scheduled rather than recorded.
-- Intensity minutes are daily totals.
-- Some groups are small (11 volleyball nights).
+      <p>
+        I paired each morning’s Garmin sleep record with the previous day’s
+        workouts, calculated workout end times from start times and durations,
+        and defined the timing groups before reviewing the results. I corrected
+        inconsistent time labels and converted times stored as text. I tracked
+        volleyball attendance separately so I could include nights when I
+        played without logging a workout.
+      </p>
+      <p>
+        One data issue surfaced when the sleep-duration axis reached 25 hours.
+        I traced it to the way I had reshaped the data. Days with multiple
+        workouts appeared more than once, and rest days had dropped out. I
+        rebuilt the table with one row per night so each night counted once
+        in the averages. I kept unusual observations, including the travel
+        night, and used context to explain them where I could.
+      </p>
 
-What I'd do next
-Add travel and workload data to test whether they explain the fall drop, and compare volleyball Sundays with other Sundays.
+      <h3>Limitations</h3>
+      <ul>
+        <li>These patterns describe my own 109 recorded nights. Some comparisons include few observations, particularly volleyball nights and the July baseline.</li>
+        <li>I calculated workout end times from the available records. The precision of some volleyball durations was uncertain.</li>
+        <li>I didn’t systematically track travel, caffeine, stress, or workload, so I can describe when scores differed but can’t determine what caused those differences.</li>
+        <li>Intensity minutes represent the whole day, which limits what I can infer about an individual session.</li>
+      </ul>
 
-Hazina Wanjagi | MBA Candidate, Business Analytics | www.linkedin.com/in/hazina-wanjagi
+      <h3>What I’d do next</h3>
+      <p>
+        I’d track travel and workload to see how they relate to the fall
+        sleep trends. I’d also compare Sundays when I played volleyball
+        with Sundays when I didn’t, so both groups reflect the same day
+        of the week.
+      </p>
+    </section>
 
- </p>
+    <section>
+      <h2>How to read the Garmin metrics</h2>
+      <p>
+        <strong>Sleep score.</strong> Garmin assigns a nightly score from
+        0 to 100 using sleep duration, sleep stages, overnight stress
+        estimated from heart rate variability, restlessness, and time awake.
+        Because duration contributes to the score, I expected some
+        relationship between hours slept and sleep score in my charts.
+        <a href="https://www.garmin.com/en-US/garmin-technology/health-science/sleep-tracking/">Garmin’s sleep tracking guide</a>
+      </p>
+      <p>
+        <strong>Daily intensity minutes.</strong> Garmin gives one minute
+        of credit for each moderate-intensity minute and two for each
+        vigorous-intensity minute. I used the full day’s total. On a day
+        with both a run and a lift, either session could contribute.
+        <a href="https://support.garmin.com/en-US/?faq=pNU9nnDzzGAHmEavp9rpY8">Garmin’s intensity minutes guide</a>
+      </p>
     </section>
   </main>
 </body>
